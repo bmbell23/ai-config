@@ -16,7 +16,10 @@ Skills:
 - `pro-ticket`: create or flesh out a procurement ticket: host facts, OEM vs third-party prices with sources, every field (including the edit-screen-only ones), a price comparison comment.
 - `color-by-number`: printable color-by-number page + answer key; the image model draws, `cbn.py` numbers.
 
-`./install.sh` links each skill into `~/.claude/skills`, `~/.claude-work/skills` and `~/.augment/skills`.
-It is idempotent and never overwrites a real file.
+Vendored, unmodified third-party skills live in `vendor/<source>/skills/`, each source with its license and a README on where it came from and how to update it:
+- `vendor/aws`: the AWS Agent Toolkit skills (`amazon-bedrock`, `aws-*`, `launch-with-aws`, `signing-in-to-aws`), Apache-2.0.
+
+`./install.sh` links each skill into `~/.claude/skills`, `~/.claude-work/skills` and `~/.augment/skills`, and each vendored skill into `~/.claude/skills` only.
+It is idempotent and never loses anything: it replaces a real dir with its link only when the dir is identical to the repo copy, and warns about anything else.
 
 Never link or commit credentials, history, sessions, projects or settings.json.

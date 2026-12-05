@@ -1,4 +1,4 @@
-# Copy to meeting-recap.local.yaml (gitignored). meeting-plan reads it too.
+# Copy to meeting-recap.local.yaml (gitignored). meeting-plan and deep-dive-recap read it too.
 tz: America/Denver
 confluence:
   space: "~<atlassian-account-id>"   # personal space key: Confluence > your space > Space settings
@@ -6,3 +6,8 @@ confluence:
 include: []          # title substrings to recap; empty = every meeting with other attendees
 exclude: []         # title substrings never to recap, e.g. ["Interview"]
 owner_names: [Brandon, BB]   # names and nicknames you answer to; recap's "For you" section lists every time one is said
+deep_dive:                   # optional; these are the defaults (see ../deep-dive-recap/SKILL.md)
+  titles: [Deep-Dive]        # meetings whose title contains one of these get deep-dive-recap (Jira comments), not meeting-recap
+  delay_h: 3                 # hours after the meeting ends
+  projects: [SFAP, MLAI, DO, DCO, DDNDO, DOR, EXR]   # Jira project keys that count when said or pasted
+  jira_url: https://jira.example.com                 # for links in the reply

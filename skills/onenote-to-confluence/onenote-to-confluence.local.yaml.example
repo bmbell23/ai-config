@@ -1,0 +1,7 @@
+# Copy to onenote-to-confluence.local.yaml (gitignored). Never put the API token in this file.
+base_url: https://example.atlassian.net/wiki   # Confluence base URL (Cloud: https://<site>.atlassian.net/wiki)
+space: OPS                                     # space key (a personal space key starts with ~)
+parent_id: ""                                  # optional: page ID to put the tree under; empty = space root
+email: you@example.com                         # Atlassian account email (Cloud); empty = Data Center PAT (Bearer)
+token_file: ~/.config/atlassian/confluence-token   # file holding only the API token, chmod 600; or set CONFLUENCE_API_TOKEN
+title_prefix: ""                               # optional: prefix for every page title, e.g. "Ops notebook: "
